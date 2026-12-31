@@ -20,6 +20,11 @@ let outputs = ["1   4   9   16","24","Jeder Klick erhöht die Zahl um eins."]
 let notes = ["Die Funktion berechnet das Quadrat einer ganzen Zahl. Die Schleife übergibt ihr nacheinander die Werte 1 bis 4.", "Mit let bleibt die Liste unverändert. Die Summe darf sich ändern, deshalb steht vor ihr var.", "Ein Klick verändert den Wert von zahl. Mit state aktualisiert Luma den Text im Absatz automatisch."]
 
 app {
+    div(class: "download-strip") {
+        span("Downloads")
+        a("Windows x64 · ZIP", href: "Luma-1.0.0-beta.2.4-Windows-x64.zip", download: "Luma-1.0.0-beta.2.4-Windows-x64.zip")
+        a("Linux x64 · ZIP", href: "Luma-1.0.0-beta.2.4-Linux-x64.zip", download: "Luma-1.0.0-beta.2.4-Linux-x64.zip")
+    }
     header(id: "anfang") {
         a(href: "#anfang", class: "brand", "aria-label": "Luma Startseite") {
             img(src: "sign.svg", alt: "")

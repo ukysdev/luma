@@ -7,6 +7,18 @@ const _len = x => Array.isArray(x) ? x.length : [...x].length;
 // up exclusivity, including when it escapes via an argument or a loop.
 const _exclusive = new WeakSet();
 function _share(xs){_exclusive.delete(xs);return xs}
+function _remove(xs,v){return xs.filter(x=>!_equal(x,v))}
+// Keep external JSON objects with a "tag" field distinct from Luma options.
+const _optionBrand=Symbol("Luma.Option");
+function _option(v){
+ return v===undefined?{[_optionBrand]:true,tag:"None"}:{[_optionBrand]:true,tag:"Some",value:v};
+}
+function _wire(data){
+ return JSON.stringify(data,(_,v)=>{
+  while(v&&v[_optionBrand])v=v.tag==="Some"?v.value:null;
+  return v;
+ });
+}
 function _append(xs,v){
  if(!_exclusive.has(xs)){xs=xs.slice();_exclusive.add(xs)}
  xs.push(v);
@@ -107,7 +119,7 @@ let _catalog={
   "let werte = [4, 8, 12]\nvar summe = 0\n\nfor wert in werte {\n    summe += wert\n}\nprint(summe)": "let values = [4, 8, 12]\nvar total = 0\n\nfor value in values {\n    total += value\n}\nprint(total)",
   "use web\nstate zahl = 0\n\napp {\n    p(zahl)\n    button(\"Weiter\") { zahl += 1 }\n}": "use web\nstate count = 0\n\napp {\n    p(count)\n    button(\"Next\") { count += 1 }\n}",
   "Neu in Beta 2.1": "New in Beta 2.1",
-  "Luma 1.0 Beta 2.3 herunterladen": "Download Luma 1.0 Beta 2.3",
+  "Luma 1.0 Beta 2.4 herunterladen": "Download Luma 1.0 Beta 2.4",
   "Luma kann jetzt Terminal-Eingaben lesen, Dateien mit Freigabe speichern und große Listen im Browser abschnittsweise anzeigen. Das Quellpaket enthält unter anderem einen Chat und einen SSH-Client für OpenSSH.": "Luma can now read terminal input, save files with permission and display large lists in sections in the browser. The source archive includes a chat and an SSH client for OpenSSH."
 }
 ;
@@ -148,7 +160,7 @@ function _typed(x,t,d){
 }
 function _stored(key){
  const value=localStorage.getItem(key);
- return value===null?{tag:"None"}:{tag:"Some",value};
+ return _option(value===null?undefined:value);
 }
 let _path="",_cells=new Map(),_seen,_counts;
 function _component(site,render){
@@ -208,6 +220,7 @@ function _events(node,handlers){
  for(const [k,fn] of Object.entries(handlers)){
   node["on"+k]=e=>{
    if(!node.isConnected)return;
+   if(k==="submit")e.preventDefault();
    let arg=e;
    if(k==="timeupdate")arg=node.currentTime;
    if(k==="input"||k==="change"){
@@ -247,9 +260,11 @@ function _el(parent,tag,attrs,text,children,click){
  }
  if(text!=="")node.textContent=String(text);
  children(node);
+ if(tag==="select"&&Object.hasOwn(attrs,"value"))node.value=attrs.value;
  if(attrs.bind){
-  node.value=attrs.bind[0];
-  node.oninput=e=>attrs.bind[1](e.target.value,attrs.deferRender);
+  const property=typeof attrs.bind[0]==="boolean"?"checked":"value";
+  node[property]=attrs.bind[0];
+  node.oninput=e=>attrs.bind[1](e.target[property],attrs.deferRender);
  }
  node._binding=node.oninput;
  _events(node,attrs._handlers);
@@ -312,7 +327,9 @@ function _patch(old,fresh){
   while(a){const next=a.nextSibling;a.remove();a=next}
   while(b){const next=b.nextSibling;old.append(b);b=next}
  }
- if((old._binding||old.tagName==="INPUT"&&fresh.hasAttribute("value")&&fresh.type!=="file")&&old.value!==fresh.value)old.value=fresh.value;
+ if(old.tagName==="INPUT"&&old.type==="checkbox"&&old._binding){
+  if(old.checked!==fresh.checked)old.checked=fresh.checked;
+ }else if((old._binding||["INPUT","SELECT"].includes(old.tagName)&&fresh.hasAttribute("value")&&fresh.type!=="file")&&old.value!==fresh.value)old.value=fresh.value;
 }
 function _render(){
  const root=document.getElementById("luma-root"),next=root.cloneNode(false);
@@ -352,7 +369,11 @@ function _start(view,mount){
 /*@18*/const v_snippets=[("fn quadrat(x: Int) = x * x\n\nfor i in 1..4 {\n    print(quadrat(i))\n}"),("let werte = [4, 8, 12]\nvar summe = 0\n\nfor wert in werte {\n    summe += wert\n}\nprint(summe)"),("use web\nstate zahl = 0\n\napp {\n    p(zahl)\n    button(\"Weiter\") { zahl += 1 }\n}")];
 /*@19*/const v_outputs=[("1   4   9   16"),("24"),("Jeder Klick erhöht die Zahl um eins.")];
 /*@20*/const v_notes=[("Die Funktion berechnet das Quadrat einer ganzen Zahl. Die Schleife übergibt ihr nacheinander die Werte 1 bis 4."),("Mit let bleibt die Liste unverändert. Die Summe darf sich ändern, deshalb steht vor ihr var."),("Ein Klick verändert den Wert von zahl. Mit state aktualisiert Luma den Text im Absatz automatisch.")];
-_start(parent=>{_el(parent,'header',{['id']:("anfang")},'',parent=>{_el(parent,'a',{['href']:("#anfang"),['class']:("brand"),['aria-label']:("Luma Startseite")},'',parent=>{_el(parent,'img',{['src']:("sign.svg"),['alt']:("")},'',parent=>{},false);
+_start(parent=>{_el(parent,'div',{['class']:("download-strip")},'',parent=>{_el(parent,'span',{},("Downloads"),parent=>{},false);
+_el(parent,'a',{['href']:("Luma-1.0.0-beta.2.4-Windows-x64.zip"),['download']:("Luma-1.0.0-beta.2.4-Windows-x64.zip")},("Windows x64 · ZIP"),parent=>{},false);
+_el(parent,'a',{['href']:("Luma-1.0.0-beta.2.4-Linux-x64.zip"),['download']:("Luma-1.0.0-beta.2.4-Linux-x64.zip")},("Linux x64 · ZIP"),parent=>{},false);
+},false);
+_el(parent,'header',{['id']:("anfang")},'',parent=>{_el(parent,'a',{['href']:("#anfang"),['class']:("brand"),['aria-label']:("Luma Startseite")},'',parent=>{_el(parent,'img',{['src']:("sign.svg"),['alt']:("")},'',parent=>{},false);
 _el(parent,'span',{},("Luma"),parent=>{},false);
 },false);
 _el(parent,'nav',{['aria-label']:("Navigation")},'',parent=>{_el(parent,'a',{['href']:("#sprache")},("Sprache"),parent=>{},false);
@@ -372,12 +393,12 @@ _el(parent,'a',{['class']:("code-link"),['href']:("#vscode")},("VS Code"),parent
 },false);
 _el(parent,'figure',{},'',parent=>{_el(parent,'img',{['src']:_at(_share(v_shapes),v_form),['alt']:_at(_share(v_titles),v_form),['width']:560,['height']:560},'',parent=>{},false);
 _el(parent,'figcaption',{},'',parent=>{_el(parent,'button',{['aria-label']:("Vorige Grafik")},("←"),parent=>{},async()=>{
-/*@50*/v_form=_number((_number((v_form+2),true)%3),true);_update();
+/*@55*/v_form=_number((_number((v_form+2),true)%3),true);_update();
 }
 );
 _el(parent,'span',{['aria-live']:("polite")},(("Fig. ")+_at(_share(v_numbers),v_form)),parent=>{},false);
 _el(parent,'button',{['aria-label']:("Nächste Grafik")},("→"),parent=>{},async()=>{
-/*@52*/v_form=_number((_number((v_form+1),true)%3),true);_update();
+/*@57*/v_form=_number((_number((v_form+1),true)%3),true);_update();
 }
 );
 },false);
@@ -410,15 +431,15 @@ _el(parent,'p',{['class']:("note")},_at(_share(v_notes),v_example),parent=>{},fa
 _el(parent,'a',{['class']:("external"),['href']:("playground.html")},("Im Playground schreiben"),parent=>{},false);
 },false);
 _el(parent,'div',{},'',parent=>{_el(parent,'div',{['class']:("tabs")},'',parent=>{_el(parent,'button',{['class']:_at(_share(v_numbers),v_example),['data-id']:("01")},("Funktion"),parent=>{},async()=>{
-/*@94*/v_example=0;_update();
+/*@99*/v_example=0;_update();
 }
 );
 _el(parent,'button',{['class']:_at(_share(v_numbers),v_example),['data-id']:("02")},("Liste"),parent=>{},async()=>{
-/*@95*/v_example=1;_update();
+/*@100*/v_example=1;_update();
 }
 );
 _el(parent,'button',{['class']:_at(_share(v_numbers),v_example),['data-id']:("03")},("Web-App"),parent=>{},async()=>{
-/*@96*/v_example=2;_update();
+/*@101*/v_example=2;_update();
 }
 );
 },false);
@@ -431,20 +452,22 @@ _el(parent,'code',{},_at(_share(v_outputs),v_example),parent=>{},false);
 _el(parent,'section',{['id']:("installation"),['class']:("split")},'',parent=>{_el(parent,'div',{},'',parent=>{_el(parent,'h2',{},("Installation"),parent=>{},false);
 _el(parent,'div',{['class']:("jump")},'',parent=>{_el(parent,'a',{['href']:("benchmark.html")},("Benchmark · Beta 2.1"),parent=>{},false);
 _el(parent,'a',{['href']:("#updates")},("Updates"),parent=>{},false);
+_el(parent,'a',{['href']:("Luma-1.0.0-beta.2.4-Windows-x64.zip"),['download']:("Luma-1.0.0-beta.2.4-Windows-x64.zip")},("Windows · ZIP herunterladen"),parent=>{},false);
+_el(parent,'a',{['href']:("Luma-1.0.0-beta.2.4-Linux-x64.zip"),['download']:("Luma-1.0.0-beta.2.4-Linux-x64.zip")},("Linux · ZIP herunterladen"),parent=>{},false);
 _el(parent,'a',{['href']:("#vscode")},("VS Code"),parent=>{},false);
 _el(parent,'a',{['href']:("#quelle")},("Quellcode mit Beispielen · ZIP"),parent=>{},false);
 },false);
 },false);
 _el(parent,'div',{['class']:("setup")},'',parent=>{_el(parent,'div',{['class']:("tabs systems"),['role']:("group"),['aria-label']:("System")},'',parent=>{_el(parent,'button',{['aria-pressed']:(v_system===0)},("macOS"),parent=>{},async()=>{
-/*@117*/v_system=0;_update();
+/*@124*/v_system=0;_update();
 }
 );
 _el(parent,'button',{['aria-pressed']:(v_system===1)},("Windows"),parent=>{},async()=>{
-/*@118*/v_system=1;_update();
+/*@125*/v_system=1;_update();
 }
 );
 _el(parent,'button',{['aria-pressed']:(v_system===2)},("Linux"),parent=>{},async()=>{
-/*@119*/v_system=2;_update();
+/*@126*/v_system=2;_update();
 }
 );
 },false);
@@ -460,22 +483,27 @@ _el(parent,'p',{['lang']:("en")},("Open a new terminal. If zsh still cannot find
 _el(parent,'pre',{},("source ~/.zshrc"),parent=>{},false);
 },false);
 }if((v_system===1)){_el(parent,'h3',{},("Windows · x64"),parent=>{},false);
-_el(parent,'p',{['lang']:("de")},("Die Windows-Version ist experimentell und für diese Version noch nicht auf Windows geprüft. Entpacke das ZIP vollständig und öffne PowerShell im entpackten Ordner."),parent=>{},false);
-_el(parent,'p',{['lang']:("en")},("The Windows build is experimental and this version has not yet been tested on Windows. Extract the entire ZIP and open PowerShell in the extracted folder."),parent=>{},false);
-_el(parent,'a',{['class']:("primary"),['href']:("Luma-1.0.0-beta.2.3-Windows-x64.zip"),['download']:("Luma-1.0.0-beta.2.3-Windows-x64.zip")},("Luma 1.0.0-beta.2.3 · Windows ZIP"),parent=>{},false);
-_el(parent,'p',{['lang']:("de")},("Prüfe das Skript mit dem ersten Befehl. Führe es anschließend mit dem zweiten aus."),parent=>{},false);
-_el(parent,'p',{['lang']:("en")},("Review the script with the first command. Then run it with the second."),parent=>{},false);
-_el(parent,'pre',{},("Get-Content .\\install.ps1\n.\\install.ps1"),parent=>{},false);
+_el(parent,'p',{['lang']:("de")},("Öffne PowerShell. Der Installer installiert Luma im Benutzerprofil. Der Windows-Build ist experimentell."),parent=>{},false);
+_el(parent,'p',{['lang']:("en")},("Open PowerShell. The installer adds Luma to your user profile. The Windows build is experimental."),parent=>{},false);
+_el(parent,'pre',{['class']:("command")},("irm https://luma.ukysdev.de/install.ps1 | iex"),parent=>{},false);
+_el(parent,'a',{['href']:("install.ps1"),['class']:("external")},("install.ps1"),parent=>{},false);
+_el(parent,'p',{['lang']:("de")},("In Git Bash kannst du den Shell-Befehl verwenden."),parent=>{},false);
+_el(parent,'p',{['lang']:("en")},("In Git Bash you can use the shell command."),parent=>{},false);
+_el(parent,'pre',{},("curl -fsSL https://luma.ukysdev.de/install.sh | sh"),parent=>{},false);
+_el(parent,'a',{['class']:("primary"),['href']:("Luma-1.0.0-beta.2.4-Windows-x64.zip"),['download']:("Luma-1.0.0-beta.2.4-Windows-x64.zip")},("Luma 1.0.0-beta.2.4 · Windows ZIP"),parent=>{},false);
 _el(parent,'details',{},'',parent=>{_el(parent,'summary',{},("PowerShell · luma.exe"),parent=>{},false);
-_el(parent,'p',{['lang']:("de")},("Wenn PowerShell das Skript blockiert, kannst du Luma direkt im entpackten Ordner starten."),parent=>{},false);
+_el(parent,'p',{['lang']:("de")},("Falls das Skript gesperrt ist, entpacke das ZIP und starte die EXE im entpackten Ordner."),parent=>{},false);
 _el(parent,'p',{['lang']:("en")},("If PowerShell blocks the script, run Luma directly from the extracted folder."),parent=>{},false);
 _el(parent,'pre',{},(".\\luma.exe --version"),parent=>{},false);
 },false);
 }if((v_system===2)){_el(parent,'h3',{},("Linux · x64"),parent=>{},false);
-_el(parent,'p',{['lang']:("de")},("Entpacke das ZIP und öffne ein Terminal im entpackten Ordner. Der Installer kopiert Luma nach ~/.local/bin. Du brauchst kein sudo."),parent=>{},false);
-_el(parent,'p',{['lang']:("en")},("Extract the ZIP and open a terminal in the extracted folder. The installer copies Luma to ~/.local/bin. No sudo required."),parent=>{},false);
-_el(parent,'a',{['class']:("primary"),['href']:("Luma-1.0.0-beta.2.3-Linux-x64.zip"),['download']:("Luma-1.0.0-beta.2.3-Linux-x64.zip")},("Luma 1.0.0-beta.2.3 · Linux ZIP"),parent=>{},false);
-_el(parent,'pre',{},("sh install.sh"),parent=>{},false);
+_el(parent,'p',{['lang']:("de")},("Öffne ein Terminal. Du brauchst curl und unzip. Luma wird ohne sudo in ~/.local/bin installiert."),parent=>{},false);
+_el(parent,'p',{['lang']:("en")},("Open a terminal with curl and unzip available. Luma installs into ~/.local/bin without sudo."),parent=>{},false);
+_el(parent,'pre',{['class']:("command")},("curl -fsSL https://luma.ukysdev.de/install.sh | sh"),parent=>{},false);
+_el(parent,'a',{['href']:("install.sh"),['class']:("external")},("install.sh"),parent=>{},false);
+_el(parent,'p',{['lang']:("de")},("Alternativ kannst du das ZIP entpacken und im Ordner sh install.sh ausführen."),parent=>{},false);
+_el(parent,'p',{['lang']:("en")},("Alternatively, extract the ZIP and run sh install.sh in the extracted folder."),parent=>{},false);
+_el(parent,'a',{['class']:("primary"),['href']:("Luma-1.0.0-beta.2.4-Linux-x64.zip"),['download']:("Luma-1.0.0-beta.2.4-Linux-x64.zip")},("Luma 1.0.0-beta.2.4 · Linux ZIP"),parent=>{},false);
 _el(parent,'details',{},'',parent=>{_el(parent,'summary',{},("PATH · Terminal"),parent=>{},false);
 _el(parent,'p',{['lang']:("de")},("Füge das Installationsverzeichnis für die aktuelle Bash- oder Zsh-Sitzung zum Suchpfad hinzu."),parent=>{},false);
 _el(parent,'p',{['lang']:("en")},("Add the installation folder to the search path for the current Bash or Zsh session."),parent=>{},false);
@@ -505,7 +533,7 @@ _el(parent,'p',{['lang']:("de")},("Öffne in VS Code die Erweiterungen. Wähle i
 _el(parent,'p',{['lang']:("en")},("Open Extensions in VS Code. In the … menu, choose “Install from VSIX…” and select the downloaded file."),parent=>{},false);
 _el(parent,'h3',{['id']:("quelle")},("Quellcode mit Beispielen · ZIP"),parent=>{},false);
 _el(parent,'p',{},("Für die Installation brauchst du Rust mit Cargo und einen C-Compiler. Auf dem Mac liefern die Xcode Command Line Tools den C-Compiler. Entpacke das ZIP und öffne im Terminal den Ordner mit der Datei Cargo.toml."),parent=>{},false);
-_el(parent,'a',{['href']:("Luma-1.0.0-beta.2.3.zip"),['download']:("Luma-1.0.0-beta.2.3.zip"),['class']:("external")},("Luma 1.0 Beta 2.3 herunterladen"),parent=>{},false);
+_el(parent,'a',{['href']:("Luma-1.0.0-beta.2.4.zip"),['download']:("Luma-1.0.0-beta.2.4.zip"),['class']:("external")},("Luma 1.0 Beta 2.4 herunterladen"),parent=>{},false);
 _el(parent,'pre',{},("cargo install --path . --locked --force"),parent=>{},false);
 _el(parent,'p',{},("Für die ersten Schritte im Browser brauchst du keine lokale Installation."),parent=>{},false);
 _el(parent,'a',{['href']:("playground.html"),['class']:("external")},("Playground öffnen"),parent=>{},false);
