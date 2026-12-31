@@ -1,8 +1,12 @@
 #!/bin/sh
 set -eu
 fetch_luma() {
-  curl -q --proto '=https' --fail --show-error --silent --max-time 120 "https://luma.ukysdev.de/$1" -o "$2" ||
+  if curl -q --proto '=https' --fail --silent --max-time 120 "https://luma.ukysdev.de/$1" -o "$2" &&
+     [ "$(sha256sum < "$2" | cut -d ' ' -f1)" = "$3" ]; then
+    return 0
+  fi
   curl -q --proto '=https' --fail --show-error --silent --max-time 120 "https://raw.githubusercontent.com/ukysdev/luma/main/$1" -o "$2"
+  [ "$(sha256sum < "$2" | cut -d ' ' -f1)" = "$3" ] || { echo "Invalid Luma download" >&2; exit 1; }
 }
 case "$(uname -s)" in
   Darwin)
@@ -14,8 +18,7 @@ case "$(uname -s)" in
   MINGW*|MSYS*|CYGWIN*)
     work=$(mktemp -d)
     trap 'rm -f "$work/install.ps1"; rmdir "$work"' EXIT
-    fetch_luma install.ps1 "$work/install.ps1"
-    echo "65d7c6446ce63679a4dbb88e70b72b716cb74b1f1a6e06fa342065b8f3d893d1  $work/install.ps1" | sha256sum -c -
+    fetch_luma install.ps1 "$work/install.ps1" "65d7c6446ce63679a4dbb88e70b72b716cb74b1f1a6e06fa342065b8f3d893d1"
     powershell.exe -NoProfile -File "$(cygpath -w "$work/install.ps1")"
     exit ;;
   Linux) os=linux ;;
@@ -41,8 +44,7 @@ fi
 temp="$(mktemp "$dir/.luma.XXXXXX")"
 archive="$temp.zip"
 trap 'rm -f "$temp" "$archive"' EXIT
-fetch_luma 'Luma-1.0.0-beta.2.4-Linux-x64.zip' "$archive"
-echo "83c3b6b2ec760052eede601195c97b59deeab157f9a589655c9f3f52db31b9fe  $archive" | sha256sum -c -
+fetch_luma 'Luma-1.0.0-beta.2.4-Linux-x64.zip' "$archive" "83c3b6b2ec760052eede601195c97b59deeab157f9a589655c9f3f52db31b9fe"
 unzip -p "$archive" luma > "$temp"
 if command -v shasum >/dev/null; then
   actual="$(shasum -a 256 "$temp" | awk '{print $1}')"
