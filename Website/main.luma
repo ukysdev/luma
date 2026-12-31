@@ -1,0 +1,207 @@
+use web
+language "luma"
+import "style.css"
+title "Luma – Programmiersprache für das Web"
+icon "sign.svg"
+
+asset "main.luma"
+asset "playground.html" from playground
+asset "docs.html" from docs
+asset "Luma-1.0.0-beta.2.4.zip" from compiler
+
+state system = 0
+state form = 0
+state example = 0
+let shapes = ["sign.svg#form1","sign.svg#form2","sign.svg#form3"]
+let titles = ["Kleeblattknoten","Schleife","Wellenring"]
+let numbers = ["01","02","03"]
+let snippets = ["fn quadrat(x: Int) = x * x\n\nfor i in 1..4 {\n    print(quadrat(i))\n}", "let werte = [4, 8, 12]\nvar summe = 0\n\nfor wert in werte {\n    summe += wert\n}\nprint(summe)", "use web\nstate zahl = 0\n\napp {\n    p(zahl)\n    button(\"Weiter\") { zahl += 1 }\n}"]
+let outputs = ["1   4   9   16","24","Jeder Klick erhöht die Zahl um eins."]
+let notes = ["Die Funktion berechnet das Quadrat einer ganzen Zahl. Die Schleife übergibt ihr nacheinander die Werte 1 bis 4.", "Mit let bleibt die Liste unverändert. Die Summe darf sich ändern, deshalb steht vor ihr var.", "Ein Klick verändert den Wert von zahl. Mit state aktualisiert Luma den Text im Absatz automatisch."]
+
+app {
+    header(id: "anfang") {
+        a(href: "#anfang", class: "brand", "aria-label": "Luma Startseite") {
+            img(src: "sign.svg", alt: "")
+            span("Luma")
+        }
+        nav("aria-label": "Navigation") {
+            a("Sprache", href: "#sprache")
+            a("Docs", href: "docs.html")
+            a("Beispiele", href: "#beispiele")
+            a("Installation", href: "#installation")
+        }
+        languageSwitch()
+        a("Playground", href: "playground.html", class: "external")
+    }
+    main {
+        section(class: "hero") {
+            div(class: "intro") {
+                h1("Luma") { span(".", class: "dot") }
+                p("Eine experimentelle Programmiersprache für das Web. Luma übersetzt deinen Code in JavaScript und nutzt ganz normales CSS.")
+                div(class: "actions") {
+                    a("Installation", class: "primary", href: "#installation")
+                    a("VS Code", class: "code-link", href: "#vscode")
+                }
+            }
+            figure {
+                img(src: shapes[form], alt: titles[form], width: 560, height: 560)
+                figcaption {
+                    button("←", "aria-label": "Vorige Grafik") { form = (form + 2) % 3 }
+                    span("Fig. " + numbers[form], "aria-live": "polite")
+                    button("→", "aria-label": "Nächste Grafik") { form = (form + 1) % 3 }
+                }
+            }
+        }
+        section(id: "sprache", class: "split") {
+            h2("Die Sprache")
+            div(class: "prose") {
+                p("Mit Luma schreibst du kleine Programme für das Terminal und interaktive Webseiten. Auch diese Seite ist in Luma und CSS geschrieben.")
+                details {
+                    summary("Typen und Werte")
+                    p("Jede Variable braucht einen Startwert. Bei let alter = 16 erkennt der Compiler den Typ Int selbst. Du kannst ihn auch ausdrücklich angeben, etwa mit let alter: Int = 16. Einen null-Wert gibt es in Luma nicht.")
+                }
+                details {
+                    summary("HTML und CSS")
+                    p("Im app-Block werden aus h1, p oder button echte HTML-Elemente. Eine CSS-Datei bindest du mit import ein. Ihr Inhalt bleibt beim Übersetzen unverändert.")
+                }
+                details {
+                    summary("Daten und Backend")
+                    p("Mit use http kannst du Daten von einer API abrufen und an sie senden. Für Textnachrichten über WebSockets gibt es use socket. Du entscheidest selbst, welcher Server die Anfragen beantwortet.")
+                }
+                details(lang: "de") {
+                    summary("Neu in Beta 2.3")
+                    p("Mit use media steuerst du Audio und Video direkt in Luma. Das Beispiel Apps/Player im Quellpaket merkt sich die Position und startet die nächste Folge.", lang: "de")
+                }
+                details(lang: "en") {
+                    summary("New in Beta 2.3")
+                    p("Use media to control video and audio in Luma. Apps/Player in the source download remembers your position and starts the next episode.")
+                }
+                details {
+                    summary("Neu in Beta 2.1")
+                    p("Luma kann jetzt Terminal-Eingaben lesen, Dateien mit Freigabe speichern und große Listen im Browser abschnittsweise anzeigen. Das Quellpaket enthält unter anderem einen Chat und einen SSH-Client für OpenSSH.")
+                }
+            }
+        }
+        section(id: "beispiele", class: "split") {
+            div {
+                h2("Beispiele")
+                p(notes[example], class: "note")
+                a("Im Playground schreiben", class: "external", href: "playground.html")
+            }
+            div {
+                div(class: "tabs") {
+                    button("Funktion", class: numbers[example], "data-id": "01") { example = 0 }
+                    button("Liste", class: numbers[example], "data-id": "02") { example = 1 }
+                    button("Web-App", class: numbers[example], "data-id": "03") { example = 2 }
+                }
+                pre(snippets[example], "aria-live": "polite")
+                div(class: "out") {
+                    span("Ergebnis")
+                    code(outputs[example])
+                }
+            }
+        }
+        section(id: "installation", class: "split") {
+            div {
+                h2("Installation")
+                div(class: "jump") {
+                    a("Benchmark · Beta 2.1", href: "benchmark.html")
+                    a("Updates", href: "#updates")
+                    a("Windows · ZIP herunterladen", href: "Luma-1.0.0-beta.2.4-Windows-x64.zip", download: "Luma-1.0.0-beta.2.4-Windows-x64.zip")
+                    a("Linux · ZIP herunterladen", href: "Luma-1.0.0-beta.2.4-Linux-x64.zip", download: "Luma-1.0.0-beta.2.4-Linux-x64.zip")
+                    a("VS Code", href: "#vscode")
+                    a("Quellcode mit Beispielen · ZIP", href: "#quelle")
+                }
+            }
+            div(class: "setup") {
+                div(class: "tabs systems", role: "group", "aria-label": "System") {
+                    button("macOS", "aria-pressed": system == 0) { system = 0 }
+                    button("Windows", "aria-pressed": system == 1) { system = 1 }
+                    button("Linux", "aria-pressed": system == 2) { system = 2 }
+                }
+                div(class: "guide", "aria-live": "polite") {
+                    if system == 0 {
+                        h3("macOS · Apple Silicon")
+                        p("Öffne das Terminal und führe den Befehl aus. Er installiert die für deinen Mac veröffentlichte Beta in ~/.local/bin. Die Version kann vom Quellcode unten abweichen.", lang: "de")
+                        p("Run this in Terminal to install the published beta for your Mac in ~/.local/bin. The version may differ from the source download below.", lang: "en")
+                        pre("curl -fsSL https://luma.ukysdev.de/install-beta.sh | sh", class: "command")
+                        a("Installationsskript ansehen", href: "https://luma.ukysdev.de/install-beta.sh", class: "external", lang: "de")
+                        a("View installation script", href: "https://luma.ukysdev.de/install-beta.sh", class: "external", lang: "en")
+                        details {
+                            summary("PATH · Terminal")
+                            p("Öffne ein neues Terminal. Falls luma in zsh weiterhin fehlt, lade die Einstellungen neu.", lang: "de")
+                            p("Open a new terminal. If zsh still cannot find luma, reload your settings.", lang: "en")
+                            pre("source ~/.zshrc")
+                        }
+                    }
+                    if system == 1 {
+                        h3("Windows · x64")
+                        p("Öffne PowerShell. Der Installer installiert Luma im Benutzerprofil. Der Windows-Build ist experimentell.", lang: "de")
+                        p("Open PowerShell. The installer adds Luma to your user profile. The Windows build is experimental.", lang: "en")
+                        pre("irm https://luma.ukysdev.de/install.ps1 | iex", class: "command")
+                        a("install.ps1", href: "install.ps1", class: "external")
+                        p("In Git Bash kannst du den Shell-Befehl verwenden.", lang: "de")
+                        p("In Git Bash you can use the shell command.", lang: "en")
+                        pre("curl -fsSL https://luma.ukysdev.de/install.sh | sh")
+                        a("Luma 1.0.0-beta.2.4 · Windows ZIP", class: "primary", href: "Luma-1.0.0-beta.2.4-Windows-x64.zip", download: "Luma-1.0.0-beta.2.4-Windows-x64.zip")
+                        details {
+                            summary("PowerShell · luma.exe")
+                            p("Falls das Skript gesperrt ist, entpacke das ZIP und starte die EXE im entpackten Ordner.", lang: "de")
+                            p("If PowerShell blocks the script, run Luma directly from the extracted folder.", lang: "en")
+                            pre(".\\luma.exe --version")
+                        }
+                    }
+                    if system == 2 {
+                        h3("Linux · x64")
+                        p("Öffne ein Terminal. Du brauchst curl und unzip. Luma wird ohne sudo in ~/.local/bin installiert.", lang: "de")
+                        p("Open a terminal with curl and unzip available. Luma installs into ~/.local/bin without sudo.", lang: "en")
+                        pre("curl -fsSL https://luma.ukysdev.de/install.sh | sh", class: "command")
+                        a("install.sh", href: "install.sh", class: "external")
+                        p("Alternativ kannst du das ZIP entpacken und im Ordner sh install.sh ausführen.", lang: "de")
+                        p("Alternatively, extract the ZIP and run sh install.sh in the extracted folder.", lang: "en")
+                        a("Luma 1.0.0-beta.2.4 · Linux ZIP", class: "primary", href: "Luma-1.0.0-beta.2.4-Linux-x64.zip", download: "Luma-1.0.0-beta.2.4-Linux-x64.zip")
+                        details {
+                            summary("PATH · Terminal")
+                            p("Füge das Installationsverzeichnis für die aktuelle Bash- oder Zsh-Sitzung zum Suchpfad hinzu.", lang: "de")
+                            p("Add the installation folder to the search path for the current Bash or Zsh session.", lang: "en")
+                            pre("export PATH=\"$HOME/.local/bin:$PATH\"")
+                        }
+                    }
+                }
+                h3("Installation prüfen", lang: "de")
+                h3("Check the installation", lang: "en")
+                p("Öffne ein neues Terminal und prüfe die installierte Version.", lang: "de")
+                p("Open a new terminal to check the installed version.", lang: "en")
+                pre("luma --version")
+                h3("Erste Website starten", lang: "de")
+                h3("Start your first website", lang: "en")
+                p("Erstelle ein Projekt und starte den lokalen Server. Mit Strg+C beendest du ihn.", lang: "de")
+                p("Create a project and start the local server. Press Ctrl+C to stop it.", lang: "en")
+                pre("luma new meine-app\ncd meine-app\nluma dev")
+                h3("Updates", id: "updates")
+                p("Luma prüft den Kanal für dein System. Erst eine dort veröffentlichte neuere Version lässt sich per Update installieren.", lang: "de")
+                p("Luma checks the channel for your system. An update requires a newer release published on that channel.", lang: "en")
+                pre("luma --check-update\nluma --update")
+                h3("VS Code", id: "vscode")
+                p("Die Erweiterung erkennt .luma-Dateien und hebt die Syntax hervor. Mit installiertem Luma kannst du Programme direkt im Editor starten und Fehlermeldungen sehen.", lang: "de")
+                p("The extension recognizes .luma files and highlights syntax. With Luma installed, you can run programs and see diagnostics in the editor.", lang: "en")
+                a("Luma für VS Code · VSIX", href: "Luma-VSCode.vsix", download: "Luma-VSCode.vsix", class: "primary", lang: "de")
+                a("Luma for VS Code · VSIX", href: "Luma-VSCode.vsix", download: "Luma-VSCode.vsix", class: "primary", lang: "en")
+                p("Öffne in VS Code die Erweiterungen. Wähle im Menü „…“ den Eintrag „Aus VSIX installieren…“ und öffne die heruntergeladene Datei.", lang: "de")
+                p("Open Extensions in VS Code. In the … menu, choose “Install from VSIX…” and select the downloaded file.", lang: "en")
+                h3("Quellcode mit Beispielen · ZIP", id: "quelle")
+                p("Für die Installation brauchst du Rust mit Cargo und einen C-Compiler. Auf dem Mac liefern die Xcode Command Line Tools den C-Compiler. Entpacke das ZIP und öffne im Terminal den Ordner mit der Datei Cargo.toml.")
+                a("Luma 1.0 Beta 2.4 herunterladen", href: "Luma-1.0.0-beta.2.4.zip", download: "Luma-1.0.0-beta.2.4.zip", class: "external")
+                pre("cargo install --path . --locked --force")
+                p("Für die ersten Schritte im Browser brauchst du keine lokale Installation.")
+                a("Playground öffnen", href: "playground.html", class: "external")
+            }
+        }
+    }
+    footer {
+        a(href: "#anfang", class: "brand") { img(src: "sign.svg", alt: "") span("Luma") }
+        a("Quelltext dieser Seite", href: "main.luma", download: "main.luma")
+        a("Nach oben ↑", href: "#anfang")
+    }
+}
