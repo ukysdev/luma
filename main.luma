@@ -108,6 +108,8 @@ app {
                 div(class: "jump") {
                     a("Benchmark · Beta 2.1", href: "benchmark.html")
                     a("Updates", href: "#updates")
+                    a("Windows · ZIP herunterladen", href: "Luma-1.0.0-beta.2.4-Windows-x64.zip", download: "Luma-1.0.0-beta.2.4-Windows-x64.zip")
+                    a("Linux · ZIP herunterladen", href: "Luma-1.0.0-beta.2.4-Linux-x64.zip", download: "Luma-1.0.0-beta.2.4-Linux-x64.zip")
                     a("VS Code", href: "#vscode")
                     a("Quellcode mit Beispielen · ZIP", href: "#quelle")
                 }
