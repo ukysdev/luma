@@ -7,7 +7,7 @@ icon "sign.svg"
 asset "main.luma"
 asset "playground.html" from playground
 asset "docs.html" from docs
-asset "Luma-1.0.0-beta.2.3.zip" from compiler
+asset "Luma-1.0.0-beta.2.4.zip" from compiler
 
 state system = 0
 state form = 0
@@ -135,25 +135,30 @@ app {
                     }
                     if system == 1 {
                         h3("Windows · x64")
-                        p("Die Windows-Version ist experimentell und für diese Version noch nicht auf Windows geprüft. Entpacke das ZIP vollständig und öffne PowerShell im entpackten Ordner.", lang: "de")
-                        p("The Windows build is experimental and this version has not yet been tested on Windows. Extract the entire ZIP and open PowerShell in the extracted folder.", lang: "en")
-                        a("Luma 1.0.0-beta.2.3 · Windows ZIP", class: "primary", href: "Luma-1.0.0-beta.2.3-Windows-x64.zip", download: "Luma-1.0.0-beta.2.3-Windows-x64.zip")
-                        p("Prüfe das Skript mit dem ersten Befehl. Führe es anschließend mit dem zweiten aus.", lang: "de")
-                        p("Review the script with the first command. Then run it with the second.", lang: "en")
-                        pre("Get-Content .\\install.ps1\n.\\install.ps1")
+                        p("Öffne PowerShell. Der Installer installiert Luma im Benutzerprofil. Der Windows-Build ist experimentell.", lang: "de")
+                        p("Open PowerShell. The installer adds Luma to your user profile. The Windows build is experimental.", lang: "en")
+                        pre("irm https://luma.ukysdev.de/install.ps1 | iex", class: "command")
+                        a("install.ps1", href: "install.ps1", class: "external")
+                        p("In Git Bash kannst du den Shell-Befehl verwenden.", lang: "de")
+                        p("In Git Bash you can use the shell command.", lang: "en")
+                        pre("curl -fsSL https://luma.ukysdev.de/install.sh | sh")
+                        a("Luma 1.0.0-beta.2.4 · Windows ZIP", class: "primary", href: "Luma-1.0.0-beta.2.4-Windows-x64.zip", download: "Luma-1.0.0-beta.2.4-Windows-x64.zip")
                         details {
                             summary("PowerShell · luma.exe")
-                            p("Wenn PowerShell das Skript blockiert, kannst du Luma direkt im entpackten Ordner starten.", lang: "de")
+                            p("Falls das Skript gesperrt ist, entpacke das ZIP und starte die EXE im entpackten Ordner.", lang: "de")
                             p("If PowerShell blocks the script, run Luma directly from the extracted folder.", lang: "en")
                             pre(".\\luma.exe --version")
                         }
                     }
                     if system == 2 {
                         h3("Linux · x64")
-                        p("Entpacke das ZIP und öffne ein Terminal im entpackten Ordner. Der Installer kopiert Luma nach ~/.local/bin. Du brauchst kein sudo.", lang: "de")
-                        p("Extract the ZIP and open a terminal in the extracted folder. The installer copies Luma to ~/.local/bin. No sudo required.", lang: "en")
-                        a("Luma 1.0.0-beta.2.3 · Linux ZIP", class: "primary", href: "Luma-1.0.0-beta.2.3-Linux-x64.zip", download: "Luma-1.0.0-beta.2.3-Linux-x64.zip")
-                        pre("sh install.sh")
+                        p("Öffne ein Terminal. Du brauchst curl und unzip. Luma wird ohne sudo in ~/.local/bin installiert.", lang: "de")
+                        p("Open a terminal with curl and unzip available. Luma installs into ~/.local/bin without sudo.", lang: "en")
+                        pre("curl -fsSL https://luma.ukysdev.de/install.sh | sh", class: "command")
+                        a("install.sh", href: "install.sh", class: "external")
+                        p("Alternativ kannst du das ZIP entpacken und im Ordner sh install.sh ausführen.", lang: "de")
+                        p("Alternatively, extract the ZIP and run sh install.sh in the extracted folder.", lang: "en")
+                        a("Luma 1.0.0-beta.2.4 · Linux ZIP", class: "primary", href: "Luma-1.0.0-beta.2.4-Linux-x64.zip", download: "Luma-1.0.0-beta.2.4-Linux-x64.zip")
                         details {
                             summary("PATH · Terminal")
                             p("Füge das Installationsverzeichnis für die aktuelle Bash- oder Zsh-Sitzung zum Suchpfad hinzu.", lang: "de")
@@ -185,7 +190,7 @@ app {
                 p("Open Extensions in VS Code. In the … menu, choose “Install from VSIX…” and select the downloaded file.", lang: "en")
                 h3("Quellcode mit Beispielen · ZIP", id: "quelle")
                 p("Für die Installation brauchst du Rust mit Cargo und einen C-Compiler. Auf dem Mac liefern die Xcode Command Line Tools den C-Compiler. Entpacke das ZIP und öffne im Terminal den Ordner mit der Datei Cargo.toml.")
-                a("Luma 1.0 Beta 2.3 herunterladen", href: "Luma-1.0.0-beta.2.3.zip", download: "Luma-1.0.0-beta.2.3.zip", class: "external")
+                a("Luma 1.0 Beta 2.4 herunterladen", href: "Luma-1.0.0-beta.2.4.zip", download: "Luma-1.0.0-beta.2.4.zip", class: "external")
                 pre("cargo install --path . --locked --force")
                 p("Für die ersten Schritte im Browser brauchst du keine lokale Installation.")
                 a("Playground öffnen", href: "playground.html", class: "external")
