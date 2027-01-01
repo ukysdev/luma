@@ -1,0 +1,35 @@
+name: Luma field test
+description: Share a normal result or a usability problem. Use SECURITY.md for security concerns.
+title: "[Field test] "
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Omit private project files, personal data and credentials. Report security issues through SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Luma version and operating system
+      placeholder: Version from luma --version, OS and CPU architecture
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options: [Notes, Rooms, Player, Independent project]
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What did you build or try?
+      description: Describe the task, steps and expected result in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what help did you need?
+      description: Include failures, recovery steps and whether the same task worked after a restart.
+    validations:
+      required: true
