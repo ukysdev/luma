@@ -1,0 +1,4 @@
+{
+  "manifest": "{\"channel\":\"beta\",\"sha256\":\"f0553e2898b58e261f3008d0424b57d64c5cfc3617fb26a1b7a4be28f039ef88\",\"size\":2994896,\"target\":\"macos-aarch64\",\"version\":\"1.0.0-beta.2.4\"}",
+  "signature": "pgSCswyfkhxTfom3ygPjEfzQBv3pAVnRHqqYG1xaiQSsg88HeWz3Gz1hiKVjBP1KsLMnnJzcY1mRowbkhPgrBw=="
+}
