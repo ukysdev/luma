@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Luma · Dokumentation</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Luma · Dokumentation</title>
 <style>
 *{box-sizing:border-box}body{--paper:#faf9f5;--ink:#20211d;--rule:#dad9d1;--code:#eeede7;--accent:#bb390e;background:var(--paper);color:var(--ink);font:17px/1.6 "Helvetica Neue",Arial,sans-serif;margin:0}body.dark{--paper:#191a18;--ink:#ecebe2;--code:#252621;--accent:#ff9167;--rule:#474941}
 header,main{max-width:1280px;width:92%;margin:auto;display:flex;gap:22px}
@@ -16,8 +16,9 @@ p{margin:0 0 20px;overflow-wrap:anywhere}code{font: .89em/1.65 Menlo,monospace;b
 [hidden]{display:none!important}
 @media(max-width:930px){main{grid-template-columns:195px minmax(0,1fr)}aside{display:none}}
 @media(max-width:680px){header{font-size:14px;gap:12px;height:68px}main{display:block;padding:18px 0}nav{margin-bottom:30px}#links{display:flex;gap:16px;overflow:auto;white-space:nowrap}input{margin:0 0 10px}b{font-size:21px}}
+.actions{flex-wrap:wrap}nav{min-width:0}nav a{overflow-wrap:anywhere}h2{scroll-margin-top:24px}
 </style>
-<header><b><i>///</i> Luma</b><a href="playground.html">Playground ↗</a><button id="lang">EN</button><button id="mode" aria-label="Hell/Dunkel">◑</button></header>
+<header><b><a href="./"><i>///</i> Luma</a></b><a href="playground.html">Playground ↗</a><button id="lang">EN</button><button id="mode" aria-label="Hell/Dunkel">◑</button></header>
 <main><nav><input type="search" id="search" placeholder="Suchen   ⌘ K" aria-label="Suche"><div id="links"></div></nav><section><article lang='de' id='de-1'><h1>Erste Schritte</h1><p>Luma ist eine experimentelle Sprache für kleine Programme und Webseiten. Der Compiler prüft Typen und erzeugt JavaScript. Im Terminal übernimmt die eingebaute Laufzeit QuickJS die Ausführung.</p><h2>Dein erstes Programm</h2><p>Öffne das Beispiel im Playground und wähle Ausführen. Ändere danach die Zahl in der Schleife. Der Bereich 1..3 enthält beide Grenzen.</p><pre data-mode="luma"><code>for i in 1..3 {
     print("Hallo Luma {i}")
 }
@@ -118,7 +119,7 @@ app {
 }
 </code></pre><h2>Echtzeit</h2><p>use socket aktiviert socket.connect. Über onMessage empfängst du Text, send verschickt ihn und close beendet die Verbindung. Verwende dafür deinen eigenen WebSocket-Server.</p></article><article lang='de' id='de-10'><h1>Python und Pakete</h1><p>Die experimentelle Bridge startet einen Python-Prozess für ein lokales Programm. Sie funktioniert mit luma run. Installiere uv für Pakete. Die Standardbibliothek kann auch dein vorhandenes python3 verwenden.</p><pre data-mode="local"><code>use py.math as m
 print(m.sqrt(81))
-</code></pre><h2>NumPy</h2><p>Führe den Befehl im Ordner deiner main.luma aus. uv legt eine Python-3.12-Umgebung unter .luma/venv an. Verwende nur vertrauenswürdige Pakete. Sie können mit deinen lokalen Berechtigungen arbeiten.</p><pre data-mode="sh"><code>luma add py:numpy
+</code></pre><h2>NumPy</h2><p>Führe den Befehl im Ordner deiner main.luma aus. Luma verwaltet für jedes Projekt eine eigene Python-3.12-Umgebung unter <code>~/.luma/python/</code> im Benutzerprofil. Umgebungen im Projektordner werden ignoriert. Prüfe nach einem Umzug oder einem Wechsel von Beta 3 die Paketliste und führe <code>luma install</code> aus. Verwende nur vertrauenswürdige Pakete. Sie können mit deinen lokalen Berechtigungen arbeiten.</p><pre data-mode="sh"><code>luma add py:numpy
 </code></pre><pre data-mode="local"><code>use py.numpy as np
 let data = np.array([10, 20, 30, 40])
 let mean: Float = np.mean(data)
@@ -233,15 +234,158 @@ app {
     }
     p(result)
 }
-</code></pre><p>In JSON und HTTP-Anfragen wird Some als Wert übertragen. None entspricht dem leeren JSON-Wert null an der Schnittstelle. Luma verwendet weiter Option. Bei einer leeren HTTP-Antwort liefert getAs&lt;Option&lt;Text&gt;&gt; ein erfolgreiches None. Ein Pflichtfeld erfordert gültiges JSON. Bei Dekodierungsfehlern enthält err.status den HTTP-Status.</p><p>remove wertet sein Argument einmal aus und entfernt alle inhaltlich gleichen Elemente. else if funktioniert auch in Funktionen. Bei match über ein Enum zählt die Rückgabe aller Zweige. date.parse verlangt Stunden von 00 bis 23 und einen UTC-Versatz bis 14 Stunden in beide Richtungen.</p></article><article lang='en' id='en-1'><h1>Getting started</h1><p>Luma is an experimental language for small programs and websites. Its compiler checks types and emits JavaScript. The CLI uses the built-in QuickJS runtime.</p><h2>Your first program</h2><p>Open this example in the Playground and press Ausführen. Then change the last number in the loop. The range 1..3 includes both ends.</p><pre data-mode="luma"><code>for i in 1..3 {
-    print("Hallo Luma {i}")
+</code></pre><p>In JSON und HTTP-Anfragen wird Some als Wert übertragen. None entspricht dem leeren JSON-Wert null an der Schnittstelle. Luma verwendet weiter Option. Bei einer leeren HTTP-Antwort liefert getAs&lt;Option&lt;Text&gt;&gt; ein erfolgreiches None. Ein Pflichtfeld erfordert gültiges JSON. Bei Dekodierungsfehlern enthält err.status den HTTP-Status.</p><p>remove wertet sein Argument einmal aus und entfernt alle inhaltlich gleichen Elemente. else if funktioniert auch in Funktionen. Bei match über ein Enum zählt die Rückgabe aller Zweige. date.parse verlangt Stunden von 00 bis 23 und einen UTC-Versatz bis 14 Stunden in beide Richtungen.</p></article><article lang='de' id='de-20'><h1>Beta 3 · Ein Notizbuch bauen</h1><p>Starte im entpackten Quellarchiv. Die drei Projekte lesen Daten, prüfen sie und aktualisieren die Anzeige. Die Speicherung unterscheidet sich bei jedem Projekt.</p><h2>1. Eine Zeile lesen</h2><pre data-mode="local"><code>use terminal
+match terminal.read() {
+    Some(line) =&gt; { print(line) }
+    None =&gt; { print("EOF") }
+}
+</code></pre><p>Als main.luma speichern und mit <code>luma run</code> starten. Gib eine Zeile ein. Nach Enter erscheint der Text erneut. Eine leere Zeile ist ein Wert. Erst das Eingabeende ergibt None.</p><h2>2. Notizen speichern</h2><pre data-mode="sh"><code>luma run Apps/Notes/main.luma --allow-read --allow-write
+</code></pre><p>Schreibe eine Notiz, dann :list und :q. Nach dem Neustart erscheint die Notiz erneut. Die App übernimmt den neuen Text erst nach erfolgreichem fs.write. Starte ohne --allow-write und prüfe, ob ein fehlgeschlagener Schreibvorgang erkennbar ist.</p><pre data-mode="local"><code>use fs
+use terminal
+use text
+let path = "notes.txt"
+print("Notizen   ·   :q beendet   ·   :list zeigt alle Einträge")
+var notes = ""
+if fs.exists(path) { notes = fs.read(path) }
+print(notes)
+var running = true
+while running {
+    terminal.write("› ")
+    match terminal.read() {
+        None =&gt; { running = false }
+        Some(line) =&gt; {
+            if line == ":q" { running = false }
+            else {
+                if line == ":list" { print(notes) }
+                else {
+                    if text.trim(line) != "" {
+                        let next = notes + line + "\n"
+                        try {
+                            fs.write(path, next)
+                            notes = next
+                            print("Gespeichert")
+                        } catch e { let reason: Text = e.message terminal.error(reason) }
+                    }
+                }
+            }
+        }
+    }
+}
+</code></pre><p>Übung — ergänze :count mit text.split und einer Schleife. Zähle nur nichtleere Zeilen und lasse die ursprüngliche Datei beim Zählen unverändert.</p></article><article lang='de' id='de-21'><h1>Einen Livechat bauen</h1><pre data-mode="sh"><code>luma dev Rooms/main.luma --demo-chat
+</code></pre><p>Sende eine Nachricht, wechsle zu Code und tippe einen Entwurf. Beim Wechsel bleibt der Entwurf pro Raum erhalten. Ein Neuladen leert die Simulation. Die Demo läuft in einem Tab.</p><h2>Eigenes Backend anbinden</h2><p>Starte ohne --demo-chat unter derselben Origin wie die API. GET /api/messages?room=Studio&amp;limit=40 liefert die letzten 40 Nachrichten aufsteigend nach id. Mit after=18 liefert der Server die ersten 40 neueren Nachrichten ohne Lücke.</p><pre data-mode="json"><code>[{"id":19,"author":"Sam","content":"Hello","time":"12:30"}]
+</code></pre><p>POST /api/messages akzeptiert room und content. Bestimme den Autor serverseitig aus der Sitzung. Speichere zuerst, antworte mit 204 und sende den Raumnamen über /api/live. Prüfe Raumrechte. Das WebSocket-Ereignis löst den Abruf per HTTP aus.</p><h2>Nachladen ohne Duplikate</h2><p>Rooms/main.luma bricht ältere Abrufe mit einem Schlüssel ab. Eine Revisionsnummer verwirft verspätete Ergebnisse. list.mergeById entfernt Duplikate. Bei voller Seite und höherer id folgt die nächste Anfrage. Nach 100 Seiten stoppt die Schleife.</p><p>Übung — trenne die Verbindung, füge 85 Nachrichten hinzu und verbinde erneut. Bei einer Seitengröße von 40 sollten 40, 40 und 5 Nachrichten eintreffen.</p></article><article lang='de' id='de-22'><h1>Einen Videoplayer bauen</h1><pre data-mode="sh"><code>luma dev Apps/Player/main.luma
+</code></pre><p>Starte den ersten Clip, spule vor und pausiere. Lade unter derselben Origin neu. Am Ende folgt der nächste Clip. Der Browser kann vor dem Abspielen einen erneuten Klick verlangen.</p><h2>Position speichern</h2><pre data-mode="local"><code>use web
+use storage
+use media
+use text
+app {
+    video(id: "screen", src: "1.webm", controls: true) {
+        onLoadedMetadata {
+            match storage.get("resume-1") {
+                Some(raw) =&gt; {
+                    match text.float(raw) {
+                        Ok(t) =&gt; { if t &gt; 0 &amp;&amp; t &lt; media.duration("screen") { media.seek("screen", t) } }
+                        Err(e) =&gt; { storage.remove("resume-1") }
+                    }
+                }
+                None =&gt; {}
+            }
+        }
+        onPause { storage.set("resume-1", text.of(media.currentTime("screen"))) }
+        onEnded { storage.remove("resume-1") }
+    }
+}
+</code></pre><p>Kopiere Apps/Player/public/1.webm nach public/1.webm neben main.luma. Erst nach den Metadaten ist die Dauer bekannt. Nutze pro Folge einen eigenen Schlüssel. Der Browserspeicher bleibt auf diesem Gerät.</p><p>Übung — ergänze eine Schaltfläche für media.skip("screen", -10). Prüfe auf dem Server den Videotyp und die Antwort 206 auf eine HTTP-Range-Anfrage.</p></article><article lang='de' id='de-23'><h1>HTTP-Fehlerreferenz</h1><pre data-mode="local"><code>use web
+use http
+state status = ""
+app {
+    button("Load") {
+        let reply = await http.getAs&lt;[Text]&gt;("/api/tags", {key: "tags", timeout: 5000})
+        match reply {
+            Ok(tags) =&gt; { status = "OK" }
+            Err(error) =&gt; { status = error.kind }
+        }
+    }
+    button("Cancel") { http.cancel("tags") }
+    p(status)
+}
+</code></pre><h2>timeout</h2><p>Das Zeitlimit ist abgelaufen.</p><h2>cancelled</h2><p>Ein neuer Abruf oder http.cancel hat die Anfrage beendet.</p><h2>http</h2><p>Prüfe error.status. Wiederhole schreibende Anfragen nicht automatisch.</p><h2>decode</h2><p>Die Antwort passt nicht zum Zieltyp. In error.message steht bei Typfehlern der Feldpfad.</p><h2>network</h2><p>Prüfe Verbindung und CORS-Einstellungen des Servers.</p><h2>limit</h2><p>Die Antwort überschreitet 8 MiB. Fordere kleinere Seiten an.</p></article><article lang='de' id='de-24'><h1>Nativer Prototyp</h1><pre data-mode="local"><code>var total = 0
+var step = 1
+repeat 100000 {
+    total += step
+    step += 1
+}
+print(total)
+</code></pre><pre data-mode="sh"><code>luma native examples/Native.luma total
+./total
+</code></pre><p>Erwartete Ausgabe ist 5000050000. Der Prototyp benötigt rustc im PATH und erzeugt über Rust eine lokale Programmdatei. Unter Windows total.exe wählen und .\total.exe starten. Der Dateiname muss frei sein.</p><p>Eine Anweisung pro Zeile. Unterstützt sind nichtnegative Ganzzahlliterale, let, var, Zuweisung, +=, -=, repeat und print. Trenne die Teile durch Leerzeichen. Pro Ausdruck geht eine Operation mit +, - oder *. Funktionen, Listen, Web und Python benötigen die normale Laufzeit.</p></article><article lang='de' id='de-25'><h1>Update-Probleme lösen</h1><pre data-mode="sh"><code>luma doctor
+luma --version
+luma --check-update --beta
+</code></pre><p>Vergleiche Zielplattform und installierte Version mit dem Angebot. Ein 404 für beta.json bedeutet, dass der Server den Kanal nicht liefert. Bei einer fehlerhaften Signatur behalte die installierte Version und melde die Plattform. Tausche den öffentlichen Schlüssel nicht aus.</p><p>Nach erfolgreichem CLI-Update stellt luma --rollback die vorige Programmdatei wieder her, sofern ihre Prüfsumme passt. Anwendungsdaten bleiben unverändert.</p></article><article lang='de' id='de-26'><h1>Kurzreferenz zur Standardbibliothek</h1><p>Importiere Module mit <code>use</code>. T steht für den Elementtyp und N für Int oder Float. Entpacke Result und Option mit match. terminal, process und fs benötigen die CLI. Webfunktionen benötigen eine App.</p><h2>text</h2><pre data-mode="text"><code>trim, upper, lower, urlEncode (Text) → Text
+split(Text, Text) → [Text]
+join([Text], Text) → Text
+contains, startsWith, endsWith (Text, Text) → Bool
+replace(Text, Text, Text) → Text
+int(Text) → Result&lt;Int&gt;
+float(Text) → Result&lt;Float&gt;
+of(Int | Float | Text | Bool) → Text
+</code></pre><h2>list</h2><pre data-mode="text"><code>sum([N]) → N
+reverse([T]) → [T]
+sort([N]) → [N]
+sort([Text]) → [Text]
+filter([Text], Text) → [Text]
+contains([T], T) → Bool
+slice([T], Int, Int) → [T]
+mergeById([T], [T]) → [T]  (T.id: Int)
+</code></pre><h2>math</h2><pre data-mode="text"><code>abs(N) → N
+sqrt, sin, cos (N) → Float
+floor, ceil, round (N) → Int
+min, max (N, N) → N
+pow(N, N) → Float
+</code></pre><h2>dict</h2><pre data-mode="text"><code>new&lt;T&gt;() → Dict&lt;T&gt;
+set(Dict&lt;T&gt;, Text, T) → Dict&lt;T&gt;
+remove(Dict&lt;T&gt;, Text) → Dict&lt;T&gt;
+has(Dict&lt;T&gt;, Text) → Bool
+get(Dict&lt;T&gt;, Text) → Option&lt;T&gt;
+keys(Dict&lt;T&gt;) → [Text]
+</code></pre><h2>date</h2><pre data-mode="text"><code>now() → Int
+iso(Int) → Text
+offset(Int, Int) → Text
+parse(Text) → Result&lt;Int&gt;
+</code></pre><h2>json</h2><pre data-mode="text"><code>decode&lt;T&gt;(Text) → Result&lt;T&gt;
+encode(T) → Text
+</code></pre><h2>terminal</h2><pre data-mode="text"><code>input, password (Text) → Text
+read() → Option&lt;Text&gt;
+args() → [Text]
+error, write (Text)
+exit(Int)
+</code></pre><h2>process</h2><pre data-mode="text"><code>env(Text) → Option&lt;Text&gt;
+run(Text, [Text]) → Int
+run(Text) → Int
+</code></pre><h2>fs</h2><pre data-mode="text"><code>read(Text) → Text
+write(Text, Text)
+mkdir(Text)
+exists(Text) → Bool
+list(Text) → [Text]
+</code></pre><h2>media</h2><pre data-mode="text"><code>await play, fullscreen, pictureInPicture (Text)
+pause, load (Text)
+currentTime, duration, volume, rate, buffered (Text) → Float
+paused, ended, muted (Text) → Bool
+seek, skip, setVolume, setRate (Text, N)
+setMuted(Text, Bool)
+setTrack(Text, Int)
+</code></pre></article><article lang='en' id='en-1'><h1>Getting started</h1><p>Luma is an experimental language for small programs and websites. Its compiler checks types and emits JavaScript. The CLI uses the built-in QuickJS runtime.</p><h2>Your first program</h2><p>Open this example in the Playground and press Run. Then change the last number in the loop. The range 1..3 includes both ends.</p><pre data-mode="luma"><code>for i in 1..3 {
+    print("Hello Luma {i}")
 }
 </code></pre><h2>Working locally</h2><p>Save the example as main.luma. Use luma check to find syntax errors without running the program.</p><pre data-mode="sh"><code>luma check
 luma run
 </code></pre></article><article lang='en' id='en-2'><h1>Installation</h1><p>Extract the source archive. You need Rust with Cargo, internet access for the first build and a C compiler. On macOS, install the Xcode Command Line Tools. Open a terminal in the folder containing Cargo.toml.</p><pre data-mode="sh"><code>cargo install --path . --locked --force
 luma --version
 luma doctor
-</code></pre><h2>Creating projects</h2><p>Create a website project and start the server. Press Ctrl+C to stop it. To create a terminal program use luma new demo --cli.</p><pre data-mode="sh"><code>luma new meine-app
+</code></pre><h2>Install a published binary</h2><p>On macOS with Apple Silicon or on Linux x64, download the shell installer from the homepage. Run it in your user account. On Windows x64, use the ZIP and open PowerShell in the extracted directory. The website lists the published builds. An archive of compiler sources requires Cargo.</p><pre data-mode="sh"><code>sh install.sh
+luma --version
+luma doctor
+</code></pre><p>In PowerShell, run <code> .\luma.exe --version</code> from the ZIP folder. Use <code>Get-Command luma -All</code> to check for other installations. On macOS or Linux, <code>type -a luma</code> shows which copy wins. A copy installed by Cargo can take precedence over a newer binary under ~/.local/bin.</p><h2>Creating projects</h2><p>Create a website project and start the server. Press Ctrl+C to stop it. To create a terminal program use luma new demo --cli.</p><pre data-mode="sh"><code>luma new meine-app
 cd meine-app
 luma dev
 </code></pre><h2>Dependencies</h2><p>Regular projects need neither Node.js nor Python. Python imports require a Python environment. For package management the beta uses the separate uv tool.</p></article><article lang='en' id='en-3'><h1>Variables and lists</h1><p>Use let for a fixed binding and var for one you can change. Every variable needs an initial value. There is no null value.</p><h2>Collecting values</h2><pre data-mode="luma"><code>var werte: [Int] = []
@@ -333,7 +477,7 @@ app {
 }
 </code></pre><h2>Live messages</h2><p>use socket enables socket.connect. Use onMessage to receive text, send to transmit it and close to disconnect. Supply your own WebSocket server.</p></article><article lang='en' id='en-10'><h1>Python and packages</h1><p>The experimental bridge starts a Python process for a local program. It works with luma run. Install uv for packages. Standard library imports can also use an existing python3.</p><pre data-mode="local"><code>use py.math as m
 print(m.sqrt(81))
-</code></pre><h2>NumPy</h2><p>Run this command next to main.luma. uv creates a Python 3.12 environment under .luma/venv. Use trusted packages only. They can act with your local permissions.</p><pre data-mode="sh"><code>luma add py:numpy
+</code></pre><h2>NumPy</h2><p>Run this command next to main.luma. Luma manages one Python 3.12 environment per project under <code>~/.luma/python/</code> in your user profile. Environments inside a checkout are ignored. After moving a project or upgrading from Beta 3, review the dependency list and run <code>luma install</code>. Use trusted packages only. They can act with your local permissions.</p><pre data-mode="sh"><code>luma add py:numpy
 </code></pre><pre data-mode="local"><code>use py.numpy as np
 let data = np.array([10, 20, 30, 40])
 let mean: Float = np.mean(data)
@@ -364,7 +508,7 @@ match stage {
     Stage.Start =&gt; { print("go") }
     Stage.End =&gt; { print("end") }
 }
-</code></pre></article><article lang='en' id='en-15'><h1>Language packs</h1><p>Run <code>luma config language de</code> for German CLI messages or <code>luma config language en</code> to return to English. Your site follows the visitor’s browser language independently.</p><h2>Your own translations</h2><p>Save <code>{"Hallo": "Hello"}</code> as en.json next to main.luma. Put this code in main.luma.</p><pre data-mode="project"><code>use web
+</code></pre></article><article lang='en' id='en-15'><h1>Language packs</h1><p>Run <code>luma config language de</code> for German CLI messages or <code>luma config language en</code> to return to English. Custom language packs follow the browser language. The Luma homepage, docs and Playground default to English. Choose DE to remember German on this origin.</p><h2>Your own translations</h2><p>Save <code>{"Hallo": "Hello"}</code> as en.json next to main.luma. Put this code in main.luma.</p><pre data-mode="project"><code>use web
 language "en.json"
 app {
     languageSwitch()
@@ -448,14 +592,154 @@ app {
     }
     p(result)
 }
-</code></pre><p>JSON and HTTP requests send Some as its value and None as JSON null. Luma still uses Option. An empty HTTP response yields a successful None with getAs&lt;Option&lt;Text&gt;&gt;. Required types expect valid JSON. Decode errors preserve the HTTP status in err.status.</p><p>remove evaluates its argument once and removes all matching values. Functions support else if. An exhaustive enum match counts as a return if every branch returns. date.parse accepts hours 00 to 23 and UTC offsets up to 14 hours in either direction.</p></article><footer></footer></section><aside></aside></main>
+</code></pre><p>JSON and HTTP requests send Some as its value and None as JSON null. Luma still uses Option. An empty HTTP response yields a successful None with getAs&lt;Option&lt;Text&gt;&gt;. Required types expect valid JSON. Decode errors preserve the HTTP status in err.status.</p><p>remove evaluates its argument once and removes all matching values. Functions support else if. An exhaustive enum match counts as a return if every branch returns. date.parse accepts hours 00 to 23 and UTC offsets up to 14 hours in either direction.</p></article><article lang='en' id='en-20'><h1>Beta 3 · Build a notebook</h1><p>Start in the extracted compiler archive. These three tutorials share a pattern. Read an external value, validate it, then update the screen. Each uses a different boundary for storage.</p><h2>1. Read a line</h2><pre data-mode="local"><code>use terminal
+match terminal.read() {
+    Some(line) =&gt; { print(line) }
+    None =&gt; { print("EOF") }
+}
+</code></pre><p>Save as main.luma and run <code>luma run</code>. Enter a line and press Return. You should see your text again. An empty line is still a value. End of input selects None.</p><h2>2. Keep the notes</h2><pre data-mode="sh"><code>luma run Apps/Notes/main.luma --allow-read --allow-write
+</code></pre><p>Enter a note, then :list and :q. Start again. The note should still appear. The app builds the next text in memory and updates the displayed copy only after fs.write succeeds. Try running without --allow-write and check that a failed save never reports success.</p><pre data-mode="local"><code>use fs
+use terminal
+use text
+let path = "notes.txt"
+print("Notizen   ·   :q beendet   ·   :list zeigt alle Einträge")
+var notes = ""
+if fs.exists(path) { notes = fs.read(path) }
+print(notes)
+var running = true
+while running {
+    terminal.write("› ")
+    match terminal.read() {
+        None =&gt; { running = false }
+        Some(line) =&gt; {
+            if line == ":q" { running = false }
+            else {
+                if line == ":list" { print(notes) }
+                else {
+                    if text.trim(line) != "" {
+                        let next = notes + line + "\n"
+                        try {
+                            fs.write(path, next)
+                            notes = next
+                            print("Gespeichert")
+                        } catch e { let reason: Text = e.message terminal.error(reason) }
+                    }
+                }
+            }
+        }
+    }
+}
+</code></pre><p>Exercise — add a :count command that ignores empty lines. Use text.split and a loop. Keep the original file unchanged until a line is saved.</p></article><article lang='en' id='en-21'><h1>Build a live chat</h1><pre data-mode="sh"><code>luma dev Rooms/main.luma --demo-chat
+</code></pre><p>Send a message, switch to Code, type a draft and switch back. A draft belongs to one room. Reloading clears the simulated messages. The demo runs in one browser tab.</p><h2>Connect your own backend</h2><p>Start without --demo-chat behind the same origin as your API. GET /api/messages?room=Studio&amp;limit=40 returns the most recent 40 messages, sorted by increasing id. When after=18 is present, return the first 40 newer messages. Do not skip intermediate rows.</p><pre data-mode="json"><code>[{"id":19,"author":"Sam","content":"Hello","time":"12:30"}]
+</code></pre><p>POST /api/messages accepts room and content. Assign the author on the server from the authenticated session. Save first, respond with 204 and send the room name over /api/live. Reject users without room access. A WebSocket notification tells the client when to fetch. The HTTP response supplies the actual messages.</p><h2>Reconnect without duplicates</h2><p>Rooms/main.luma uses a request key to cancel an older fetch, a revision counter to discard late results and list.mergeById to keep a single row per id. A full page requests another page only if the cursor advances. A safety limit stops at 100 pages.</p><p>Exercise — disconnect the socket, add 85 messages to the backend and reconnect. With a page size of 40 the new pages should contain 40, 40 and 5 messages.</p></article><article lang='en' id='en-22'><h1>Build a video player</h1><pre data-mode="sh"><code>luma dev Apps/Player/main.luma
+</code></pre><p>Play the first clip. Seek forward and pause. Reload on the same origin to resume. Finish the clip to load the next one. Your browser may require another click before playback begins.</p><h2>Store a resume point</h2><pre data-mode="local"><code>use web
+use storage
+use media
+use text
+app {
+    video(id: "screen", src: "1.webm", controls: true) {
+        onLoadedMetadata {
+            match storage.get("resume-1") {
+                Some(raw) =&gt; {
+                    match text.float(raw) {
+                        Ok(t) =&gt; { if t &gt; 0 &amp;&amp; t &lt; media.duration("screen") { media.seek("screen", t) } }
+                        Err(e) =&gt; { storage.remove("resume-1") }
+                    }
+                }
+                None =&gt; {}
+            }
+        }
+        onPause { storage.set("resume-1", text.of(media.currentTime("screen"))) }
+        onEnded { storage.remove("resume-1") }
+    }
+}
+</code></pre><p>Copy Apps/Player/public/1.webm to public/1.webm beside your main.luma. Duration may be zero until metadata arrives. The key is specific to one clip. Use a separate key per episode. Browser storage stays on this device.</p><p>Exercise — add a button for media.skip("screen", -10). If seeking fails on your host, check the video MIME type and an HTTP Range request for a 206 response.</p></article><article lang='en' id='en-23'><h1>HTTP error reference</h1><pre data-mode="local"><code>use web
+use http
+state status = ""
+app {
+    button("Load") {
+        let reply = await http.getAs&lt;[Text]&gt;("/api/tags", {key: "tags", timeout: 5000})
+        match reply {
+            Ok(tags) =&gt; { status = "OK" }
+            Err(error) =&gt; { status = error.kind }
+        }
+    }
+    button("Cancel") { http.cancel("tags") }
+    p(status)
+}
+</code></pre><h2>timeout</h2><p>The time limit expired.</p><h2>cancelled</h2><p>A newer request or http.cancel stopped this request.</p><h2>http</h2><p>Check error.status before retrying. Do not repeat a payment or write automatically.</p><h2>decode</h2><p>The response does not match the requested type. Inspect error.message for the field path.</p><h2>network</h2><p>Check the connection and CORS policy. Browser code cannot bypass the server’s origin rules.</p><h2>limit</h2><p>The response exceeded 8 MiB. Request smaller pages.</p></article><article lang='en' id='en-24'><h1>Native experiment</h1><pre data-mode="local"><code>var total = 0
+var step = 1
+repeat 100000 {
+    total += step
+    step += 1
+}
+print(total)
+</code></pre><pre data-mode="sh"><code>luma native examples/Native.luma total
+./total
+</code></pre><p>Expected output is 5000050000. This separate experiment needs rustc on PATH and emits a host executable via Rust. On Windows use total.exe and run .\total.exe. Pick a fresh output name.</p><p>Write one statement per line. Use nonnegative integer literals, let, var, assignment, +=, -=, repeat and print. Separate tokens with spaces and use one arithmetic operator per expression. Only +, - and * are supported. The regular runtime handles functions, lists, web and Python.</p></article><article lang='en' id='en-25'><h1>Troubleshooting updates</h1><pre data-mode="sh"><code>luma doctor
+luma --version
+luma --check-update --beta
+</code></pre><p>Compare the target and installed version with the candidate. A 404 for beta.json means your platform channel is missing on the server. A signature error means the metadata cannot be trusted. Keep the installed version, report the target and never replace the public key to silence the warning.</p><p>After a successful CLI update, luma --rollback restores the previous executable if the backup still matches its checksum. It does not roll back application data.</p></article><article lang='en' id='en-26'><h1>Standard library quick reference</h1><p>Import each module with <code>use</code>. T stands for an element type, N for Int or Float. Use match to unpack Result and Option. The terminal, process and fs modules require the CLI. Browser features require an app.</p><h2>text</h2><pre data-mode="text"><code>trim, upper, lower, urlEncode (Text) → Text
+split(Text, Text) → [Text]
+join([Text], Text) → Text
+contains, startsWith, endsWith (Text, Text) → Bool
+replace(Text, Text, Text) → Text
+int(Text) → Result&lt;Int&gt;
+float(Text) → Result&lt;Float&gt;
+of(Int | Float | Text | Bool) → Text
+</code></pre><h2>list</h2><pre data-mode="text"><code>sum([N]) → N
+reverse([T]) → [T]
+sort([N]) → [N]
+sort([Text]) → [Text]
+filter([Text], Text) → [Text]
+contains([T], T) → Bool
+slice([T], Int, Int) → [T]
+mergeById([T], [T]) → [T]  (T.id: Int)
+</code></pre><h2>math</h2><pre data-mode="text"><code>abs(N) → N
+sqrt, sin, cos (N) → Float
+floor, ceil, round (N) → Int
+min, max (N, N) → N
+pow(N, N) → Float
+</code></pre><h2>dict</h2><pre data-mode="text"><code>new&lt;T&gt;() → Dict&lt;T&gt;
+set(Dict&lt;T&gt;, Text, T) → Dict&lt;T&gt;
+remove(Dict&lt;T&gt;, Text) → Dict&lt;T&gt;
+has(Dict&lt;T&gt;, Text) → Bool
+get(Dict&lt;T&gt;, Text) → Option&lt;T&gt;
+keys(Dict&lt;T&gt;) → [Text]
+</code></pre><h2>date</h2><pre data-mode="text"><code>now() → Int
+iso(Int) → Text
+offset(Int, Int) → Text
+parse(Text) → Result&lt;Int&gt;
+</code></pre><h2>json</h2><pre data-mode="text"><code>decode&lt;T&gt;(Text) → Result&lt;T&gt;
+encode(T) → Text
+</code></pre><h2>terminal</h2><pre data-mode="text"><code>input, password (Text) → Text
+read() → Option&lt;Text&gt;
+args() → [Text]
+error, write (Text)
+exit(Int)
+</code></pre><h2>process</h2><pre data-mode="text"><code>env(Text) → Option&lt;Text&gt;
+run(Text, [Text]) → Int
+run(Text) → Int
+</code></pre><h2>fs</h2><pre data-mode="text"><code>read(Text) → Text
+write(Text, Text)
+mkdir(Text)
+exists(Text) → Bool
+list(Text) → [Text]
+</code></pre><h2>media</h2><pre data-mode="text"><code>await play, fullscreen, pictureInPicture (Text)
+pause, load (Text)
+currentTime, duration, volume, rate, buffered (Text) → Float
+paused, ended, muted (Text) → Bool
+seek, skip, setVolume, setRate (Text, N)
+setMuted(Text, Bool)
+setTrack(Text, Int)
+</code></pre></article><footer></footer></section><aside></aside></main>
 <script>
 // Shared language preference for Luma pages on the same origin.
-function preferredLanguage(){
+function preferredLanguage(useBrowser=false){
  const query=new URLSearchParams(location.search).get("lang");
  let stored;
  try {stored=localStorage.getItem("luma.language")}catch{}
- for(const candidate of [query,stored,navigator.language]){
+ for(const candidate of [query,stored,useBrowser?navigator.language:undefined]){
   const lang=candidate?.toLowerCase().split("-")[0];
   if(lang==="de"||lang==="en")return lang;
 
@@ -500,17 +784,29 @@ function show(){
  if(idx+1<chapters.length)$("footer").append(link(chapters[idx+1],chapters[idx+1].firstChild.textContent+" →"));
  current.querySelectorAll("h2").forEach(h=>$("aside").append(link(h,h.textContent)));
  $("#search").value="";document.title="Luma · "+current.firstChild.textContent;
- if(location.hash.includes("-s"))document.getElementById(location.hash.slice(1)).scrollIntoView();else window.scrollTo(0,0);
+ if(location.hash.includes("-s"))document.getElementById(location.hash.slice(1))?.scrollIntoView();else window.scrollTo(0,0);
 }
-all("h2").forEach((h,i)=>h.id=h.parentNode.id+"-s"+i);
+all("article").forEach(a=>a.querySelectorAll("h2").forEach((h,i)=>h.id=a.id+"-s"+i));
 all("pre").forEach(pre=>{
  const en=pre.closest("article").lang==="en",actions=document.createElement("div"),copy=document.createElement("button"),text=pre.textContent;
  actions.className="actions";copy.textContent=en?"Copy":"Kopieren";actions.append(copy);
  copy.onclick=async()=>{try{await navigator.clipboard.writeText(text);copy.textContent=en?"Copied":"Kopiert"}catch{const r=document.createRange();r.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(r);copy.textContent="Ctrl / ⌘ + C"}};
- if(pre.dataset.mode==="luma"){const a=document.createElement("a");a.href="playground.html#code="+encodeURIComponent(text);a.textContent=en?"Open in Playground ↗":"Im Playground öffnen ↗";actions.append(a)}
+ if(["luma","local","project"].includes(pre.dataset.mode)){
+ const save=document.createElement("a");save.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));save.download="main.luma";save.textContent="↓ main.luma";actions.append(save)
+ }
+ if(pre.dataset.mode==="luma"&&!/^(use (media|fs|terminal|process|http|socket|storage)|import |python )/m.test(text)){const a=document.createElement("a");a.href="playground.html#code="+encodeURIComponent(text);a.textContent=en?"Open in Playground ↗":"Im Playground öffnen ↗";actions.append(a)}
  pre.after(actions);
 });
-$("#search").oninput=e=>all("#links a").forEach(a=>a.hidden=!document.querySelector(a.hash).textContent.toLowerCase().includes(e.target.value.toLowerCase()));
+$("#search").oninput=e=>{
+ const q=e.target.value.trim().toLowerCase();
+ for(const a of all("#links a")){
+ const article=document.getElementById(a.hash.slice(1)).closest("article");
+ const section=[...article.querySelectorAll("h2")].find(h=>q&&h.textContent.toLowerCase().includes(q));
+ a.hidden=!article.textContent.toLowerCase().includes(q);
+ a.href="#"+(section||article).id;
+ a.textContent=section?section.textContent:article.firstChild.textContent;
+ }
+};
 document.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==="k"){e.preventDefault();$("#search").focus()}};
 $("#mode").onclick=()=>document.body.classList.toggle("dark");
 window.onhashchange=show;window.onpageshow=show;show()

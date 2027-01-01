@@ -118,3 +118,6 @@ html[lang=de] .prose details[lang=en],html[lang=en] .prose details[lang=de]{disp
 .download-strip a{display:inline-flex;align-items:center;padding:9px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-size:14px;font-weight:550}
 .download-strip a:hover{border-color:var(--accent);color:#bc3307}
 @media(max-width:500px){.download-strip{gap:8px;padding:12px 5%}.download-strip span{width:100%;text-align:center}.download-strip a{font-size:13px;padding:8px 10px}}
+.actions{flex-wrap:wrap}
+.editor-link{font-size:15px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:500px){.download-strip a{font-size:12px;padding:7px}.download-strip span{font-size:13px}.actions{gap:15px}}

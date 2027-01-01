@@ -7,7 +7,7 @@ icon "sign.svg"
 asset "main.luma"
 asset "playground.html" from playground
 asset "docs.html" from docs
-asset "Luma-1.0.0-beta.2.4.zip" from compiler
+asset "Luma-1.0.0-beta.3.1.zip" from compiler
 
 state system = 0
 state form = 0
@@ -22,8 +22,9 @@ let notes = ["Die Funktion berechnet das Quadrat einer ganzen Zahl. Die Schleife
 app {
     div(class: "download-strip") {
         span("Downloads")
-        a("Windows x64 · ZIP", href: "Luma-1.0.0-beta.2.4-Windows-x64.zip", download: "Luma-1.0.0-beta.2.4-Windows-x64.zip")
-        a("Linux x64 · ZIP", href: "Luma-1.0.0-beta.2.4-Linux-x64.zip", download: "Luma-1.0.0-beta.2.4-Linux-x64.zip")
+        a("macOS · Apple Silicon · 2.4", href: "install-beta.sh", download: "install-beta.sh")
+        a("Windows x64 · 3.1 Preview · ZIP", href: "Luma-1.0.0-beta.3.1-Windows-x64.zip", download: "Luma-1.0.0-beta.3.1-Windows-x64.zip")
+        a("Linux x64 · 3.1 Preview · ZIP", href: "Luma-1.0.0-beta.3.1-Linux-x64.zip", download: "Luma-1.0.0-beta.3.1-Linux-x64.zip")
     }
     header(id: "anfang") {
         a(href: "#anfang", class: "brand", "aria-label": "Luma Startseite") {
@@ -31,10 +32,10 @@ app {
             span("Luma")
         }
         nav("aria-label": "Navigation") {
-            a("Sprache", href: "#sprache")
+            a("Loslegen", href: "docs.html")
             a("Docs", href: "docs.html")
-            a("Beispiele", href: "#beispiele")
-            a("Installation", href: "#installation")
+            a("Benchmark", href: "benchmark.html")
+            a("Downloads", href: "#installation")
         }
         languageSwitch()
         a("Playground", href: "playground.html", class: "external")
@@ -45,8 +46,9 @@ app {
                 h1("Luma") { span(".", class: "dot") }
                 p("Eine experimentelle Programmiersprache für das Web. Luma übersetzt deinen Code in JavaScript und nutzt ganz normales CSS.")
                 div(class: "actions") {
-                    a("Installation", class: "primary", href: "#installation")
-                    a("VS Code", class: "code-link", href: "#vscode")
+                    a("Downloads", class: "primary", href: "#installation")
+                    a("Loslegen", class: "code-link", href: "docs.html")
+                    a("VS Code", class: "editor-link", href: "#vscode")
                 }
             }
             figure {
@@ -83,8 +85,8 @@ app {
                     p("Use media to control video and audio in Luma. Apps/Player in the source download remembers your position and starts the next episode.")
                 }
                 details {
-                    summary("Neu in Beta 2.1")
-                    p("Luma kann jetzt Terminal-Eingaben lesen, Dateien mit Freigabe speichern und große Listen im Browser abschnittsweise anzeigen. Das Quellpaket enthält unter anderem einen Chat und einen SSH-Client für OpenSSH.")
+                    summary("Neu in Beta 3")
+                    p("Beta 3 markiert Fehler im Quelltext. Der Chat lädt verpasste Nachrichten seitenweise nach. Für kleine Rechenprogramme gibt es einen experimentellen nativen Build.")
                 }
             }
         }
@@ -111,15 +113,19 @@ app {
             div {
                 h2("Installation")
                 div(class: "jump") {
-                    a("Benchmark · Beta 2.1", href: "benchmark.html")
+                    a("Benchmark · Beta 3", href: "benchmark.html")
                     a("Updates", href: "#updates")
-                    a("Windows · ZIP herunterladen", href: "Luma-1.0.0-beta.2.4-Windows-x64.zip", download: "Luma-1.0.0-beta.2.4-Windows-x64.zip")
-                    a("Linux · ZIP herunterladen", href: "Luma-1.0.0-beta.2.4-Linux-x64.zip", download: "Luma-1.0.0-beta.2.4-Linux-x64.zip")
+                    a("Windows · ZIP herunterladen", href: "Luma-1.0.0-beta.3.1-Windows-x64.zip", download: "Luma-1.0.0-beta.3.1-Windows-x64.zip")
+                    a("Linux · ZIP herunterladen", href: "Luma-1.0.0-beta.3.1-Linux-x64.zip", download: "Luma-1.0.0-beta.3.1-Linux-x64.zip")
                     a("VS Code", href: "#vscode")
                     a("Quellcode mit Beispielen · ZIP", href: "#quelle")
                 }
             }
             div(class: "setup") {
+                p("The installers and luma --update provide Beta 2.4 on all three platforms. To try Beta 3.1, download the Windows or Linux ZIP or build from source on macOS.", lang: "en")
+                p("Die Installer und luma --update liefern auf allen drei Plattformen Beta 2.4. Zum Testen von Beta 3.1 nutze das Windows- oder Linux-ZIP oder baue auf dem Mac aus dem Quellcode.", lang: "de")
+                a("Beta 3.1 · Source ZIP", href: "#quelle", class: "external", lang: "en")
+                a("Beta 3.1 · Quellcode-ZIP", href: "#quelle", class: "external", lang: "de")
                 div(class: "tabs systems", role: "group", "aria-label": "System") {
                     button("macOS", "aria-pressed": system == 0) { system = 0 }
                     button("Windows", "aria-pressed": system == 1) { system = 1 }
@@ -130,9 +136,9 @@ app {
                         h3("macOS · Apple Silicon")
                         p("Öffne das Terminal und führe den Befehl aus. Er installiert die für deinen Mac veröffentlichte Beta in ~/.local/bin. Die Version kann vom Quellcode unten abweichen.", lang: "de")
                         p("Run this in Terminal to install the published beta for your Mac in ~/.local/bin. The version may differ from the source download below.", lang: "en")
-                        pre("curl -fsSL https://luma.ukysdev.de/install-beta.sh | sh", class: "command")
-                        a("Installationsskript ansehen", href: "https://luma.ukysdev.de/install-beta.sh", class: "external", lang: "de")
-                        a("View installation script", href: "https://luma.ukysdev.de/install-beta.sh", class: "external", lang: "en")
+                        pre("curl -fsSL https://luma.ukysdev.de/install.sh | sh", class: "command")
+                        a("Installationsskript ansehen", href: "https://luma.ukysdev.de/install.sh", class: "external", lang: "de")
+                        a("View installation script", href: "https://luma.ukysdev.de/install.sh", class: "external", lang: "en")
                         details {
                             summary("PATH · Terminal")
                             p("Öffne ein neues Terminal. Falls luma in zsh weiterhin fehlt, lade die Einstellungen neu.", lang: "de")
@@ -149,7 +155,7 @@ app {
                         p("In Git Bash kannst du den Shell-Befehl verwenden.", lang: "de")
                         p("In Git Bash you can use the shell command.", lang: "en")
                         pre("curl -fsSL https://luma.ukysdev.de/install.sh | sh")
-                        a("Luma 1.0.0-beta.2.4 · Windows ZIP", class: "primary", href: "Luma-1.0.0-beta.2.4-Windows-x64.zip", download: "Luma-1.0.0-beta.2.4-Windows-x64.zip")
+                        a("Luma 1.0.0-beta.3.1 · Windows ZIP", class: "primary", href: "Luma-1.0.0-beta.3.1-Windows-x64.zip", download: "Luma-1.0.0-beta.3.1-Windows-x64.zip")
                         details {
                             summary("PowerShell · luma.exe")
                             p("Falls das Skript gesperrt ist, entpacke das ZIP und starte die EXE im entpackten Ordner.", lang: "de")
@@ -165,7 +171,7 @@ app {
                         a("install.sh", href: "install.sh", class: "external")
                         p("Alternativ kannst du das ZIP entpacken und im Ordner sh install.sh ausführen.", lang: "de")
                         p("Alternatively, extract the ZIP and run sh install.sh in the extracted folder.", lang: "en")
-                        a("Luma 1.0.0-beta.2.4 · Linux ZIP", class: "primary", href: "Luma-1.0.0-beta.2.4-Linux-x64.zip", download: "Luma-1.0.0-beta.2.4-Linux-x64.zip")
+                        a("Luma 1.0.0-beta.3.1 · Linux ZIP", class: "primary", href: "Luma-1.0.0-beta.3.1-Linux-x64.zip", download: "Luma-1.0.0-beta.3.1-Linux-x64.zip")
                         details {
                             summary("PATH · Terminal")
                             p("Füge das Installationsverzeichnis für die aktuelle Bash- oder Zsh-Sitzung zum Suchpfad hinzu.", lang: "de")
@@ -183,7 +189,7 @@ app {
                 h3("Start your first website", lang: "en")
                 p("Erstelle ein Projekt und starte den lokalen Server. Mit Strg+C beendest du ihn.", lang: "de")
                 p("Create a project and start the local server. Press Ctrl+C to stop it.", lang: "en")
-                pre("luma new meine-app\ncd meine-app\nluma dev")
+                pre("luma new hello\ncd hello\nluma dev")
                 h3("Updates", id: "updates")
                 p("Luma prüft den Kanal für dein System. Erst eine dort veröffentlichte neuere Version lässt sich per Update installieren.", lang: "de")
                 p("Luma checks the channel for your system. An update requires a newer release published on that channel.", lang: "en")
@@ -197,7 +203,7 @@ app {
                 p("Open Extensions in VS Code. In the … menu, choose “Install from VSIX…” and select the downloaded file.", lang: "en")
                 h3("Quellcode mit Beispielen · ZIP", id: "quelle")
                 p("Für die Installation brauchst du Rust mit Cargo und einen C-Compiler. Auf dem Mac liefern die Xcode Command Line Tools den C-Compiler. Entpacke das ZIP und öffne im Terminal den Ordner mit der Datei Cargo.toml.")
-                a("Luma 1.0 Beta 2.4 herunterladen", href: "Luma-1.0.0-beta.2.4.zip", download: "Luma-1.0.0-beta.2.4.zip", class: "external")
+                a("Luma 1.0 Beta 3.1 herunterladen", href: "Luma-1.0.0-beta.3.1.zip", download: "Luma-1.0.0-beta.3.1.zip", class: "external")
                 pre("cargo install --path . --locked --force")
                 p("Für die ersten Schritte im Browser brauchst du keine lokale Installation.")
                 a("Playground öffnen", href: "playground.html", class: "external")
